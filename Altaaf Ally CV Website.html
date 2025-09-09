@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Altaaf Ally — CV</title>
+  <meta name="description" content="Portfolio & CV of Altaaf Ally — Master's student in Computer Science focusing on Machine Learning, AI, and Data Engineering." />
+  <meta name="theme-color" content="#0ea5e9" />
+  
+  <!-- Fonts (system fallbacks only to keep it simple) -->
+  <style>
+    /* CSS RESET (lightweight) */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+
+    :root{
+      --bg: #0b1220;            /* dark background */
+      --panel: #0f172a;         /* slate-900 */
+      --panel-2: #111827;       /* gray-900 */
+      --text: #e5e7eb;          /* gray-200 */
+      --muted: #94a3b8;         /* slate-400 */
+      --brand: #22d3ee;         /* cyan-400 */
+      --brand-2: #0ea5e9;       /* sky-500 */
+      --ok: #10b981;            /* emerald-500 */
+      --chip: #1f2937;          /* gray-800 */
+      --ring: rgba(34, 211, 238, 0.3);
+      --card: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    
+    /* Light mode (toggle via .light on <body>) */
+    body.light{
+      --bg:#f8fafc; --panel:#ffffff; --panel-2:#f1f5f9; --text:#0f172a; --muted:#334155; --brand:#0891b2; --brand-2:#0284c7; --chip:#e2e8f0; --ring:rgba(2,132,199,.25);
+    }
+
+    body{
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(34,211,238,.15), transparent),
+                  radial-gradient(1000px 700px at 120% 10%, rgba(2,132,199,.18), transparent),
+                  var(--bg);
+      color:var(--text);
+      font: 16px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      letter-spacing:.2px;
+    }
+
+    .container{width:min(1100px, 92vw); margin-inline:auto}
+
+    /* Top Nav */
+    .nav{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand-badge{width:36px; height:36px; border-radius:10px; background:linear-gradient(160deg, var(--brand), var(--brand-2)); display:grid; place-items:center; color:white; box-shadow: var(--shadow)}
+    .navlinks{display:flex; gap:18px; flex-wrap:wrap}
+    .navlinks a{padding:8px 10px; border-radius:10px; color:var(--muted)}
+    .navlinks a.active, .navlinks a:hover{color:var(--text); background:color-mix(in oklab, var(--chip) 65%, transparent)}
+
+    .actions{display:flex; align-items:center; gap:8px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid color-mix(in oklab, var(--text) 10%, transparent); background:var(--panel); color:var(--text); box-shadow: var(--shadow)}
+    .btn:hover{outline:2px solid var(--ring)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:min(5vw,40px); padding:48px 0 24px; align-items:center}
+    .hero-card{background:var(--card); border:1px solid color-mix(in oklab, var(--text) 8%, transparent); border-radius:20px; padding:28px; box-shadow: var(--shadow)}
+    .title{font-size:clamp(28px, 3.2vw, 44px); line-height:1.15; margin:0 0 8px}
+    .subtitle{font-size:clamp(16px, 1.6vw, 18px); color:var(--muted); margin:0 0 18px}
+    .badges{display:flex; gap:10px; flex-wrap:wrap}
+    .badge{padding:6px 10px; border-radius:999px; background:color-mix(in oklab, var(--chip) 75%, transparent); color:var(--text); border:1px solid color-mix(in oklab, var(--text) 10%, transparent)}
+
+    .contact{display:grid; gap:10px; margin-top:14px}
+    .contact a{display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--panel); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius:12px}
+    .contact small{color:var(--muted)}
+
+    /* Sections */
+    section{padding:32px 0}
+    h2{font-size:clamp(22px, 2vw, 28px); margin:0 0 16px}
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
+    .card{grid-column: span 12; background:var(--card); border:1px solid color-mix(in oklab, var(--text) 8%, transparent); border-radius:18px; padding:18px; box-shadow: var(--shadow)}
+    @media (min-width: 800px){
+      .card.span-6{grid-column: span 6}
+      .card.span-4{grid-column: span 4}
+    }
+
+    .muted{color:var(--muted)}
+    .list{margin:0; padding:0 0 0 18px}
+
+    /* Timeline */
+    .timeline{position:relative}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:color-mix(in oklab, var(--text) 10%, transparent)}
+    .t-item{position:relative; padding-left:36px; margin-bottom:16px}
+    .t-item::before{content:""; position:absolute; left:2px; top:5px; width:16px; height:16px; border-radius:50%; background:linear-gradient(160deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 3px var(--ring)}
+
+    /* Chips */
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{font-size:14px; padding:6px 10px; border-radius:999px; background:var(--chip); color:var(--text); border:1px solid color-mix(in oklab, var(--text) 10%, transparent)}
+
+    /* Projects */
+    .project{display:flex; flex-direction:column; gap:8px}
+    .project a.link{display:inline-flex; align-items:center; gap:8px; color:var(--brand-2)}
+    .project .meta{font-size:14px; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:32px 0 80px; color:var(--muted); text-align:center}
+
+    /* Back to Top */
+    #backToTop{position:fixed; right:16px; bottom:16px; z-index:60; display:none}
+
+    /* Print styles */
+    @media print{
+      .nav, #backToTop, .actions{display:none !important}
+      body{background:white}
+      .card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">AA</div>
+        <div>
+          <div>Altaaf Ally</div>
+          <small class="muted">Data Science · Machine Learning· Software Development</small>
+        </div>
+      </div>
+      <nav class="navlinks" id="navlinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="themeBtn" aria-label="Toggle theme">☀️/🌙</button>
+        <a class="btn" href="./Altaaf Ally CV.pdf" download>⬇️ Download CV (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="container hero">
+    <div class="hero-card">
+      <h1 class="title">Hi, I'm Altaaf — a Master's student in Computer Science at Wits.</h1>
+      <p class="subtitle">I specialize in Machine Learning, AI, and Data Engineering. I'm passionate about building intelligent, scalable solutions and currently researching adaptive game balancing that blends Quality–Diversity Evolution with Reinforcement Learning.</p>
+      <div class="badges">
+        <span class="badge">Johannesburg, South Africa</span>
+        <span class="badge">Open to opportunities</span>
+        <span class="badge">ML · Data · MLOps</span>
+      </div>
+      <div class="contact" style="margin-top:18px">
+        <a href="mailto:altaaf313@gmail.com">📧 <strong>altaaf313@gmail.com</strong> <small>(click to email)</small></a>
+        <a href="tel:+27820831282">📞 <strong>+27 82 083 1282</strong> <small>(tap to call)</small></a>
+        <a href="https://www.linkedin.com/in/altaaf-ally" target="_blank" rel="noreferrer noopener">🔗 <strong>LinkedIn</strong> <small>/altaaf-ally</small></a>
+        <a href="https://github.com/AltaafAlly" target="_blank" rel="noreferrer noopener">💻 <strong>GitHub</strong> <small>/AltaafAlly</small></a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>Quick Highlights</h2>
+      <ul class="list">
+        <li>Research: Integrating QD-Evolution & Reinforcement Learning for adaptive balancing in <em>MicroRTS</em>.</li>
+        <li>Experience across AWS, SQL, Python, and production ML workflows.</li>
+        <li>Built data pipelines, dashboards, and model deployments.</li>
+      </ul>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip">Python</span>
+        <span class="chip">SQL</span>
+        <span class="chip">AWS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">React</span>
+        <span class="chip">C++</span>
+        <span class="chip">MLOps</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- About -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="card">
+        <p>I am a Master’s student in Computer Science at the University of the Witwatersrand specializing in Machine Learning, AI, and Data Engineering. My research focuses on Dynamic Difficulty Adjustment in Real Time Strategy Games, and I am passionate about building intelligent, scalable solutions. With hands-on experience in data science, cloud computing, and ML engineering, I aim to apply my expertise in real-world AI applications.</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Data Scientist Intern · Wits Business Intelligence Services</h3>
+          <div class="muted">Johannesburg, South Africa • 2025 – Present</div>
+          <ul class="list">
+            <li>Designed and implemented predictive models and analytics leveraging AWS, SQL, and Python to enhance decision-making and streamline data workflows.</li>
+            <li>Studied and applied SAP BusinessObjects to develop agile financial reporting for the CFO, enabling YoY and MoM insights.</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h3>Data Engineering Vacation Student · Wits BIS</h3>
+          <div class="muted">Johannesburg, South Africa • Jun–Jul 2024</div>
+          <ul class="list">
+            <li>Built cloud-based data pipelines, improving processing efficiency on large datasets.</li>
+            <li>Feature engineering & data modeling for AI-driven insights; supported ML deployment into production.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card timeline">
+        <div class="t-item">
+          <strong>University of the Witwatersrand — MSc (Dissertation) in Computer Science</strong>
+          <div class="muted">2025 – Present · Johannesburg, South Africa</div>
+          <div>Research: Integrating Quality–Diversity Evolution and Reinforcement Learning for adaptive game balancing in MicroRTS.</div>
+        </div>
+        <div class="t-item">
+          <strong>University of the Witwatersrand — BSc (Hons) in Computer Science</strong>
+          <div class="muted">2024 · Johannesburg, South Africa</div>
+          <div>Research: Exploring Legend Categories and Player Success in Apex Legends using ML techniques.</div>
+        </div>
+        <div class="t-item">
+          <strong>University of the Witwatersrand — BSc in Computer Science</strong>
+          <div class="muted">2021 – 2023 · Johannesburg, South Africa</div>
+        </div>
+        <div class="t-item">
+          <strong>Lenasia Muslim School — National Senior Certificate</strong>
+          <div class="muted">2008 – 2020 · Johannesburg, South Africa · 4 distinctions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Programming</h3>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">C++</span>
+            <span class="chip">Java</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">SQL</span>
+            <span class="chip">C#</span>
+            <span class="chip">Microsoft Power Apps</span>
+          </div>
+        </div>
+        <div class="card span-6">
+          <h3>Frameworks & Tools</h3>
+          <div class="chips">
+            <span class="chip">ReactJS</span>
+            <span class="chip">Android Studio</span>
+            <span class="chip">AWS</span>
+            <span class="chip">Git</span>
+          </div>
+        </div>
+        <div class="card span-12">
+          <h3>Specializations & Data Skills</h3>
+          <div class="chips">
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Artificial Intelligence</span>
+            <span class="chip">Data Analysis</span>
+            <span class="chip">Robotics</span>
+            <span class="chip">Graphical Models</span>
+            <span class="chip">Data Preprocessing</span>
+            <span class="chip">Feature Engineering</span>
+            <span class="chip">Statistical Analysis</span>
+            <span class="chip">Data Visualization</span>
+            <span class="chip">Model Evaluation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card span-6 project">
+          <h3>Autonomous Robot Navigation</h3>
+          <div class="meta">SLAM-based navigation for real-time mapping</div>
+          <a class="link" href="https://github.com/AltaafAlly/Autonomous-Robot-Navigation" target="_blank" rel="noreferrer noopener">View on GitHub ↗</a>
+        </div>
+        <div class="card span-6 project">
+          <h3>CNN Image Classification</h3>
+          <div class="meta">Deep learning to detect cardiomegaly from X-rays</div>
+          <a class="link" href="https://github.com/rayrsys/Image-classification-using-CNN" target="_blank" rel="noreferrer noopener">View on GitHub ↗</a>
+        </div>
+        <div class="card span-6 project">
+          <h3>NLP for Swahili</h3>
+          <div class="meta">Fine-tuned XLM-RoBERTa for systematic reviews & text classification</div>
+          <a class="link" href="https://github.com/AltaafAlly/NLP-Labs/tree/main/Project" target="_blank" rel="noreferrer noopener">View on GitHub ↗</a>
+        </div>
+        <div class="card span-6 project">
+          <h3>Reconnaissance Chess Agents</h3>
+          <div class="meta">Compared sensing strategies with Stockfish for move selection</div>
+          <a class="link" href="https://github.com/AltaafAlly/AI-Assignment" target="_blank" rel="noreferrer noopener">View on GitHub ↗</a>
+        </div>
+        <div class="card span-6 project">
+          <h3>Probabilistic Graphical Model</h3>
+          <div class="meta">PGM to infer mental health treatment recommendations</div>
+          <a class="link" href="https://github.com/AltaafAlly/PGM_Assignment_Main" target="_blank" rel="noreferrer noopener">View on GitHub ↗</a>
+        </div>
+        <div class="card span-6 project">
+          <h3>Project Arena — Coding Competition Platform</h3>
+          <div class="meta">HashCode-style team challenges, leaderboards, & automated scoring</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <a class="link" href="https://project-arena.vercel.app" target="_blank" rel="noreferrer noopener">Live Site ↗</a>
+            <a class="link" href="https://github.com/Project-ARENA/website" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>I'm always open to discussing research, internships, and opportunities in ML, data, and AI. Reach out via email or connect on LinkedIn.</p>
+        <div class="chips" style="margin-top:12px">
+          <button class="btn" onclick="copyText('altaaf313@gmail.com')">Copy Email</button>
+          <button class="btn" onclick="copyText('+27820831282')">Copy Phone</button>
+          <a class="btn" href="mailto:altaaf313@gmail.com?subject=Hello%20Altaaf">Say Hello</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Altaaf Ally · Built with vanilla HTML, CSS & JS · <a href="#top">Back to top</a>
+  </footer>
+
+  <button id="backToTop" class="btn" aria-label="Back to top">↑</button>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    if(localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && prefersLight)){
+      document.body.classList.add('light');
+    }
+    themeBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Active nav on scroll
+    const sections = [...document.querySelectorAll('main section')];
+    const navLinks = [...document.querySelectorAll('.navlinks a')];
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(a=>a.classList.remove('active'));
+          const id = '#' + entry.target.id;
+          const link = navLinks.find(a=>a.getAttribute('href')===id);
+          if(link) link.classList.add('active');
+        }
+      })
+    }, {threshold: .5});
+    sections.forEach(s=>io.observe(s));
+
+    // Back to top button
+    const toTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{
+      toTop.style.display = window.scrollY > 600 ? 'inline-flex' : 'none';
+    });
+    toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Copy utility
+    function copyText(text){
+      navigator.clipboard.writeText(text).then(()=>{
+        alert('Copied: ' + text);
+      });
+    }
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- SEO: Person schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Altaaf Ally",
+    "url": "",
+    "email": "mailto:altaaf313@gmail.com",
+    "telephone": "+27-82-083-1282",
+    "affiliation": {"@type":"Organization","name":"University of the Witwatersrand"},
+    "sameAs": [
+      "https://www.linkedin.com/in/altaaf-ally",
+      "https://github.com/AltaafAlly"
+    ],
+    "knowsAbout": ["Machine Learning","Artificial Intelligence","Data Engineering","Reinforcement Learning","Quality-Diversity Evolution"]
+  }
+  </script>
+</body>
+</html>
